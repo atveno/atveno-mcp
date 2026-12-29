@@ -1,0 +1,9 @@
+[profile.default]
+solc = "0.8.35"
+evm_version = "london"
+
+# The same contract for a later EVM, to test that it is refused.
+[profile.later]
+evm_version = "cancun"
+out = "out-later"
+cache_path = "cache-later"

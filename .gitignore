@@ -1,0 +1,5 @@
+node_modules/
+.env
+test/contracts/out*/
+test/contracts/cache*/
+*.tgz

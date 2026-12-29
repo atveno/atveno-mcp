@@ -1,0 +1,52 @@
+{
+  "name": "@atveno/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the Atveno Testnet: official docs, chain data, contract checks and unsigned transactions for AI tools",
+  "keywords": [
+    "atveno",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "blockchain",
+    "evm",
+    "testnet"
+  ],
+  "homepage": "https://atveno.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atveno/atveno-mcp.git"
+  },
+  "bugs": "https://github.com/atveno/atveno-mcp/issues",
+  "license": "MIT",
+  "author": "Atveno",
+  "type": "module",
+  "bin": {
+    "atveno-mcp": "bin/atveno-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node bin/atveno-mcp.js",
+    "pretest": "cd test/contracts && forge build && FOUNDRY_PROFILE=later forge build",
+    "test": "node --test --test-timeout=60000 test/*.test.js",
+    "test:live": "node --test --test-timeout=60000 test/live.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.3",
+    "@modelcontextprotocol/server": "2.6.0",
+    "abitype": "1.2.3",
+    "viem": "2.58.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}
