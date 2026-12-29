@@ -6,7 +6,54 @@ It never asks for a private key. It cannot sign or send anything.
 
 Atveno is an EVM-compatible Layer 1 with its own proof of work. The testnet has chain ID `20261117`, and its tokens have no value.
 
-## Install
+## Connect
+
+The server runs at this address. You need no account and no installation.
+
+```
+https://mcp.atveno.ai/mcp
+```
+
+**Claude Code**
+
+```sh
+claude mcp add --transport http atveno https://mcp.atveno.ai/mcp
+```
+
+**Claude on the web and Claude Desktop**
+
+Open [Connectors](https://claude.ai/customize/connectors), add a custom connector, enter the address and choose *No sign-in*.
+
+**Cursor**
+
+Add this to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "atveno": {
+      "url": "https://mcp.atveno.ai/mcp"
+    }
+  }
+}
+```
+
+**VS Code and other clients**
+
+Add an MCP server of the type HTTP and enter the address.
+
+Then ask your assistant something like:
+
+- *What do I have to change in my Hardhat project to deploy to Atveno?*
+- *Why did transaction 0x… fail?*
+- *Prepare a transfer of 2 ATV to 0x….*
+- *How fast is the network mining right now?*
+
+All users share the capacity of this server. If it says that it is busy, try again in a few seconds, or run your own.
+
+## Run it on your computer
+
+The local version has the same tools. It can also read a compiled contract from your disk, so you can ask *Check out/Token.sol/Token.json and prepare the deployment*. The server at the address above needs the bytecode in the conversation instead.
 
 You need [Node.js](https://nodejs.org) 22 or later. There is nothing to configure.
 
@@ -39,13 +86,23 @@ Add this to the MCP settings of the client. Claude Desktop keeps them in `claude
 code --add-mcp '{"name":"atveno","command":"npx","args":["-y","@atveno/mcp"]}'
 ```
 
-Restart the client, then ask it something like:
+Restart the client after you change its settings.
 
-- *What do I have to change in my Hardhat project to deploy to Atveno?*
-- *Why did transaction 0x… fail?*
-- *Check out/Token.sol/Token.json and prepare the deployment.*
-- *Prepare a transfer of 2 ATV to 0x….*
-- *How fast is the network mining right now?*
+### Settings
+
+| Environment variable | Meaning |
+| --- | --- |
+| `ATVENO_RPC_URL` | Another RPC of the Atveno Testnet, such as [your own node](https://docs.atveno.ai/en/nodes/install). The default is `https://rpc-testnet.atveno.ai` |
+
+The local version contacts the RPC, `scan.atveno.ai` and `docs.atveno.ai`, and nothing else. It has no telemetry. It reads a file only when a tool is called with the path of a compiled contract.
+
+### Run it as a web server
+
+```sh
+npx -y @atveno/mcp --http
+```
+
+This serves `http://127.0.0.1:3002/mcp` for programs on your computer. `--help` lists the options, including those for a public server. A public server needs a reverse proxy in front of it that adds HTTPS, limits requests and passes on the address of the caller.
 
 ## Tools
 
@@ -76,22 +133,6 @@ Restart the client, then ask it something like:
 4. You sign it in your own wallet.
 
 **Compare the address and the amount in the wallet with what you meant, not only with what the assistant wrote.** An assistant can make mistakes, and text on a web page or in a token name can try to mislead it.
-
-## Settings
-
-| Environment variable | Meaning |
-| --- | --- |
-| `ATVENO_RPC_URL` | Another RPC of the Atveno Testnet, such as [your own node](https://docs.atveno.ai/en/nodes/install). The default is `https://rpc-testnet.atveno.ai` |
-
-The server contacts the RPC, `scan.atveno.ai` and `docs.atveno.ai`, and nothing else. It has no telemetry. It reads a file only when a tool is called with the path of a compiled contract.
-
-## Run it as a web server
-
-```sh
-npx -y @atveno/mcp --http
-```
-
-This serves `http://127.0.0.1:3002/mcp` for programs on your computer. `--help` lists the options, including those for a public server. A public server needs a reverse proxy in front of it that adds HTTPS, limits requests and passes on the address of the caller.
 
 ## Development
 
