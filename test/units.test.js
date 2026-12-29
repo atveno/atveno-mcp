@@ -100,14 +100,16 @@ describe('arguments', () => {
 })
 
 describe('London check', () => {
-  it('finds later opcodes', () => assert.deepEqual(findLaterOpcodes('0x5f5c005e'), { PUSH0: [0], TLOAD: [1], MCOPY: [3] }))
+  it('finds later opcodes', () => assert.deepEqual(findLaterOpcodes('0x5f5c5e00'), { PUSH0: [0], TLOAD: [1], MCOPY: [2] }))
   it('skips the data of PUSH', () => assert.deepEqual(findLaterOpcodes('0x605f615c5e00'), {}))
-  it('skips the metadata that solc appends', () => assert.deepEqual(findLaterOpcodes('0x6000a15f5f5f0004'), {}))
-  it('skips the metadata of contracts inside a contract, and nothing after it', () => {
-    const metadata = `a2646970667358221220${'5f'.repeat(32)}64736f6c63430008230033`
-    assert.deepEqual(findLaterOpcodes(`0x6000${metadata}6001${metadata}`), {})
-    assert.deepEqual(findLaterOpcodes(`0x6000${metadata}5f${metadata}`), { PUSH0: [2 + metadata.length / 2] })
+  it('skips the metadata of a contract and of those inside it, and no code after it', () => {
+    const hash = '5f'.repeat(32)
+    for (const metadata of [`a165627a7a72305820${hash}0029`, `a265627a7a72315820${hash}64736f6c63430005100032`, `a2646970667358221220${hash}64736f6c63430008260033`]) {
+      assert.deepEqual(findLaterOpcodes(`0x6000fe6000fe${metadata}${metadata}`), {})
+      assert.deepEqual(findLaterOpcodes(`0x5ffe5b5ffe${metadata}5b5f`), { PUSH0: [0, 3, 6 + metadata.length / 2] })
+    }
   })
+  it('skips long texts behind the code', () => assert.deepEqual(findLaterOpcodes(`0x6000fe${Buffer.from('INSUFFICIENT_INPUT_AMOUNT').toString('hex')}`), {}))
 })
 
 describe('text from strangers', () => {
