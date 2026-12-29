@@ -80,10 +80,21 @@ Add this to the MCP settings of the client. Claude Desktop keeps them in `claude
 }
 ```
 
-**VS Code**
+**VS Code with GitHub Copilot**
 
-```sh
-code --add-mcp '{"name":"atveno","command":"npx","args":["-y","@atveno/mcp"]}'
+Add this to `~/.copilot/mcp-config.json`:
+
+```json
+{
+  "mcpServers": {
+    "atveno": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@atveno/mcp"],
+      "tools": ["*"]
+    }
+  }
+}
 ```
 
 Restart the client after you change its settings.
